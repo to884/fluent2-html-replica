@@ -2,7 +2,7 @@
 name: fluent2-html-replica
 description: Microsoft の Fluent 2 の Web 版のデザイン言語を、React を使わない HTML と CSS で忠実に再現する非公式のスキル（公式の Fluent UI のライブラリではない）。トークン（色、書体、間隔、角丸、影、動き）の CSS 変数、FluentProvider に当たる土台、47 種類のコンポーネントの CSS と小さな JS、日本語の設計書を同梱する。「Fluent 2 の見た目にして」「Microsoft / Office / Teams 風のデザインで HTML を作って」「既存の HTML ページを Fluent 2 にして」「Fluent 2 のデザインシステムを作って」「Fluent のトークンで CSS を書いて」のような依頼で使う。React の @fluentui/react-components で実装するときは、このスキルではなく React 向けのスキルか公式の文書を使う。
 metadata:
-  version: "0.1.5"
+  version: "0.1.6"
 ---
 
 # Fluent 2 Web（React を使わない HTML と CSS 版）
@@ -33,6 +33,26 @@ Fluent 2 の Web 版（基準: `@fluentui/react-components` 9.75.2、microsoft/f
 どのファイルも生成物である。直さずに使う。人が読む設計書の HTML は、公開のリポジトリ to884/fluent2-html-replica の `docs/fluent2-web-spec.html` にある。部品ごとの CSS と JS の原本は、開発用のリポジトリ（非公開）にある。どちらもこのスキルのフォルダーには入っていない。
 
 ## 進め方
+
+### 設計と実装で使う参照先
+
+ページで利用者が行う操作を決め、次の資料から必要な項目を引く。React v9 の Storybook とソースは、部品の見た目と操作を照合するために使う。成果物は通常の HTML、CSS、必要に応じた素の JavaScript で作る。React、React DOM、JSX、React 向けのコンポーネントやアイコンのパッケージは組み込まない。
+
+| 判断すること | HTML への適用 | 参照先 |
+|---|---|---|
+| 何を目立たせるか | 見出しと余白で関連する項目をまとめ、主操作にブランド色を使う。独自の配置にも同梱 CSS のトークンを使う。 | [Design Language](https://fluent2.microsoft.design/design-language)・[設計原則](https://fluent2.microsoft.design/design-principles)・[レイアウト](https://fluent2.microsoft.design/layout)・[色](https://fluent2.microsoft.design/color/)・[トークン](https://fluent2.microsoft.design/design-tokens/) |
+| どう操作し、結果をどう伝えるか | 入力欄にはラベルを関連付ける。エラーは該当欄の近くに修正方法を書く。キーボードで操作し、フォーカスの順序と表示を確かめる。 | [Accessibility](https://fluent2.microsoft.design/accessibility)・[Content Design](https://fluent2.microsoft.design/content)・[文章の指針](https://fluent2.microsoft.design/content-design) |
+| どの部品を使うか | 部品の Usage で用途を確認する。画面遷移には `<a href="…">`、その場の操作には `<button>` を選び、該当する章の HTML を使う。 | [Web コンポーネント一覧](https://fluent2.microsoft.design/components/web)・[Button の使い分け](https://fluent2.microsoft.design/components/web/react/core/button/usage/)・[Field の使い方](https://fluent2.microsoft.design/components/web/react/core/field/usage/) |
+| 各状態でどう見え、どう動くか | Storybook で選択・無効・フォーカスの状態を試す。公開中の例と同梱の部品に差があれば、冒頭に記した基準コミットと各章の「v9 との差と未確認の点」を確認する。 | [React v9 Storybook](https://react.fluentui.dev/)・[Fluent UI ソース](https://github.com/microsoft/fluentui) |
+| アイコンをどう表すか | カタログで意味・サイズ・スタイルを選び、公式の SVG を `references/05-iconography.md` の手順で配置する。装飾用の SVG は読み上げから隠し、アイコンだけのボタンには操作名を付ける。 | [アイコンカタログ](https://fluenticons.co/)・[Fluent System Icons ソース](https://github.com/microsoft/fluentui-system-icons) |
+
+たとえば Storybook の ToggleButton を使う場面では、HTML では次のように書く。`assets/fluent2.js` を読み込むと、ネイティブのボタンをクリックしたときもキーボードで押したときも `aria-pressed` が切り替わる。
+
+```html
+<div data-fui-enhance>
+  <button type="button" class="fui-ToggleButton fui-Button" aria-pressed="false">太字</button>
+</div>
+```
 
 ### ページを作る、既存のページに当てる
 

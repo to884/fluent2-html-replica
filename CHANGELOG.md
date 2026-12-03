@@ -6,6 +6,12 @@
 
 ## [Unreleased]
 
+## [0.1.6] - 2026-12-03
+
+### Changed
+
+- Fluent 2、React v9、Fluent System Icons の参照先と、各資料を HTML の設計に使う手順を追加した。ToggleButton を通常の HTML と同梱の JavaScript で実装する例を添えた。
+
 ## [0.1.5] - 2026-11-16
 
 ### Fixed
