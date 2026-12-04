@@ -1,8 +1,8 @@
 ---
 name: fluent2-html-replica
-description: Microsoft の Fluent 2 の Web 版のデザイン言語を、React を使わない HTML と CSS で忠実に再現する非公式のスキル（公式の Fluent UI のライブラリではない）。トークン（色、書体、間隔、角丸、影、動き）の CSS 変数、FluentProvider に当たる土台、47 種類のコンポーネントの CSS と小さな JS、日本語の設計書を同梱する。「Fluent 2 の見た目にして」「Microsoft / Office / Teams 風のデザインで HTML を作って」「既存の HTML ページを Fluent 2 にして」「Fluent 2 のデザインシステムを作って」「Fluent のトークンで CSS を書いて」のような依頼で使う。React の @fluentui/react-components で実装するときは、このスキルではなく React 向けのスキルか公式の文書を使う。
+description: Microsoft の Fluent 2 の Web 版のデザイン言語を、React を使わない HTML と CSS で忠実に再現する非公式のスキル（公式の Fluent UI のライブラリではない）。トークン（色、書体、間隔、角丸、影、動き）の CSS 変数、FluentProvider に当たる土台、47 種類のコンポーネントの CSS と小さな JS、グラフの作例、日本語の設計書を同梱する。「Fluent 2 の見た目にして」「Microsoft / Office / Teams 風のデザインで HTML を作って」「既存の HTML ページを Fluent 2 にして」「Fluent 2 のデザインシステムを作って」「Fluent のトークンで CSS を書いて」のような依頼で使う。React の @fluentui/react-components で実装するときは、このスキルではなく React 向けのスキルか公式の文書を使う。
 metadata:
-  version: "0.1.6"
+  version: "0.2.0"
 ---
 
 # Fluent 2 Web（React を使わない HTML と CSS 版）
@@ -15,6 +15,7 @@ Fluent 2 の Web 版（基準: `@fluentui/react-components` 9.75.2、microsoft/f
 |---|---|
 | `assets/fluent2.css` | すべての CSS を 1 つにまとめたもの。使う側のプロジェクトに写して読み込む |
 | `assets/fluent2.js` | CSS だけで表せない振る舞い（トグル、矢印キー、TabList の下線、Toast など）。`data-fui-enhance` を付けた要素だけを扱う |
+| `assets/chart-patterns.html` | グラフと KPI の16例。単体で開ける。配色、SVG、操作と再生のコードを参照する |
 | `references/*.md` | 設計の原稿。エージェントはここを読む |
 | `references/tokens.md` | トークンの全値の表（Grep で引く） |
 | `scripts/brand_ramp.py` | 1 つのキーの色から、ブランドの 16 段（`--fui-brand-*`）の CSS を作る（テーマデザイナーと同じ計算。依存なし） |
@@ -27,7 +28,7 @@ Fluent 2 の Web 版（基準: `@fluentui/react-components` 9.75.2、microsoft/f
 |---|---|
 | トークン（`fluent2-tokens.css`） | トークンの CSS 変数（light、dark、auto、high-contrast）とブランドの段階 `--fui-brand-*` |
 | 土台（`fluent2-base.css`） | FluentProvider に当たる既定のスタイル、日本語の書体の拡張、アイコンの既定 |
-| 部品（`fluent2-components.css`） | 部品の CSS。群ごとに `text`、`layout`、`actions`、`text-entry`、`choice`、`display`、`navigation`、`overlays` の順に並ぶ |
+| 部品（`fluent2-components.css`） | 部品の CSS。群ごとに `text`、`layout`、`actions`、`text-entry`、`choice`、`display`、`navigation`、`overlays`、`charts` の順に並ぶ |
 | 書体（`fluent2-typography.css`） | 書体のプリセットの class（`fui-Body1`、`fui-Title1` など 17 個） |
 
 どのファイルも生成物である。直さずに使う。人が読む設計書の HTML は、公開のリポジトリ to884/fluent2-html-replica の `docs/fluent2-web-spec.html` にある。部品ごとの CSS と JS の原本は、開発用のリポジトリ（非公開）にある。どちらもこのスキルのフォルダーには入っていない。
@@ -62,6 +63,8 @@ Fluent 2 の Web 版（基準: `@fluentui/react-components` 9.75.2、microsoft/f
 4. 既存のページでは、`references/08-plain-html.md` の「既存の HTML ページに当てる手順」と置き換えの対応表に従う。
 5. 部品にない独自の装飾も、色、間隔、角丸、影、書体、時間は必ずトークンの CSS 変数で書く（`var(--colorNeutralBackground1)`、`var(--spacingHorizontalM)`）。hex や px を直に書かない。
 
+グラフや KPI を作る場合は [グラフと KPI の実行できる16例](references/16-chart-patterns.md) を参照する。データの比較や変化を読み取る助けになる動きだけを選び、Fluent 2 のモーションと配色を優先する。
+
 ### アクセントカラー（ブランドの色）を変える
 
 1 つのキーの色から、`scripts/brand_ramp.py` で 16 段の CSS を作り、`fluent2.css` の後に読む CSS に貼る。16 段を推定で作らない。
@@ -94,6 +97,7 @@ python scripts/brand_ramp.py "#5b5fc7"
 | Avatar、AvatarGroup、Persona、Card、Image、Divider、Skeleton、Spinner、ProgressBar、List | `references/13-components-display.md` |
 | TabList、Nav、Breadcrumb、Accordion、Tree、Carousel、Table | `references/14-components-navigation.md` |
 | Dialog、Drawer、Popover、Menu、Tooltip、Toast、MessageBar | `references/15-components-overlays.md` |
+| グラフと KPI の配色と動き、実行できる16例 | `references/16-chart-patterns.md` |
 | トークンの値 | `references/tokens.md`（Grep で引く） |
 
 章は大きいので、全体を読まずに、`## <Component>` の見出しを Grep で探してその節だけを読む。

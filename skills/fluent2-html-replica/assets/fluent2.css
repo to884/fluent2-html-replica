@@ -7,6 +7,7 @@ Fluent、Microsoft、Segoe は Microsoft Corporation の商標である。この
 ------------------------------------------------------------------------
 1. Fluent UI（microsoft/fluentui、commit f9720c35ba893c9630f4c0389d07dc6d6fd6068d）
    対象: トークンの値（@fluentui/tokens）、コンポーネントのスタイルの規則（@fluentui/react-components、@fluentui/web-components）、
+         グラフのカテゴリ色 2 色（@fluentui/react-charts の DataVizPalette）、
          scripts/brand_ramp.py と scripts/_hue_map.py（テーマデザイナー packages/react-components/theme-designer の色の計算を写したもの。
          テーマデザイナーの色の変換は CSSWG の CSS Color 4 のサンプルコード、曲線は three.js に由来すると、元のコードに記されている）
    https://github.com/microsoft/fluentui
@@ -13845,6 +13846,126 @@ summary.fui-AccordionHeader__button:where([aria-disabled="true"]) {
   .fui-DialogTitle__action > button:where(:not(.fui-Button)):focus-visible::after,
   .fui-OverlayDrawer:focus-visible::after {
     border-color: Highlight;
+  }
+}
+
+/*!
+ * Fluent 2 Web の配色を使う SVG グラフの作例（非公式の CSS 版）。
+ * カテゴリ色の元は microsoft/fluentui（MIT License、Copyright (c) Microsoft Corporation）。
+ * f9720c35: packages/charts/react-charts/library/src/utilities/colors.ts の qualitative.1 と qualitative.2。
+ * この規則の形状と動きは作例の実装である。
+ */
+
+:where(:root, [data-theme]) {
+  --f2-chart-series-1: #637cef;
+  --f2-chart-series-2: #e3008c;
+}
+
+[data-theme="high-contrast"] {
+  --f2-chart-series-1: var(--colorNeutralForeground1);
+  --f2-chart-series-2: var(--colorNeutralForeground1);
+}
+
+.f2-Chart {
+  display: grid;
+  justify-items: start;
+  gap: var(--spacingVerticalS);
+  margin: 0;
+  min-inline-size: 0;
+  color: var(--colorNeutralForeground1);
+  background-color: var(--colorNeutralBackground1);
+}
+
+.f2-Chart__plot {
+  display: block;
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
+.f2-Chart__axis,
+.f2-Chart__track {
+  fill: none;
+  stroke: var(--colorNeutralStrokeAccessible);
+}
+
+.f2-Chart__label {
+  fill: var(--colorNeutralForeground1);
+  font-size: var(--fontSizeBase200);
+}
+
+.f2-Chart__value {
+  fill: var(--colorNeutralForeground1);
+  font-family: var(--fontFamilyNumeric);
+  font-size: var(--fontSizeBase500);
+  font-weight: var(--fontWeightSemibold);
+}
+
+.f2-Chart__bar {
+  fill: var(--colorBrandForeground1);
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+.f2-Chart__line,
+.f2-Chart__arc {
+  fill: none;
+  stroke: var(--f2-chart-mark, var(--colorBrandStroke1));
+}
+
+.f2-Chart__series1 {
+  --f2-chart-mark: var(--f2-chart-series-1);
+}
+
+.f2-Chart__series2 {
+  --f2-chart-mark: var(--f2-chart-series-2);
+}
+
+@keyframes f2-chart-grow {
+  from { transform: scaleY(0); }
+}
+
+@keyframes f2-chart-trace {
+  from { stroke-dashoffset: 1; }
+}
+
+@keyframes f2-chart-fill-arc {
+  from { stroke-dasharray: 0 100; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .f2-Chart:where([data-chart-motion]) .f2-Chart__bar {
+    animation: f2-chart-grow var(--durationNormal) var(--curveEasyEase) backwards;
+  }
+
+  .f2-Chart:where([data-chart-motion]) .f2-Chart__bar:where([data-chart-step="1"]) {
+    animation-delay: var(--durationUltraFast);
+  }
+
+  .f2-Chart:where([data-chart-motion]) .f2-Chart__bar:where([data-chart-step="2"]) {
+    animation-delay: var(--durationFaster);
+  }
+
+  .f2-Chart:where([data-chart-motion]) .f2-Chart__trace {
+    animation: f2-chart-trace var(--durationNormal) var(--curveEasyEase);
+  }
+
+  .f2-Chart:where([data-chart-motion]) .f2-Chart__arc {
+    animation: f2-chart-fill-arc var(--durationNormal) var(--curveEasyEase);
+  }
+}
+
+@media (forced-colors: active) {
+  .f2-Chart__bar,
+  .f2-Chart__label,
+  .f2-Chart__value {
+    fill: CanvasText;
+  }
+
+  .f2-Chart__axis,
+  .f2-Chart__track,
+  .f2-Chart__line,
+  .f2-Chart__arc {
+    stroke: CanvasText;
   }
 }
 
