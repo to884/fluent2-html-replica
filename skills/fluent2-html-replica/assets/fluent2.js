@@ -7,6 +7,7 @@ Fluent、Microsoft、Segoe は Microsoft Corporation の商標である。この
 ------------------------------------------------------------------------
 1. Fluent UI（microsoft/fluentui、commit f9720c35ba893c9630f4c0389d07dc6d6fd6068d）
    対象: トークンの値（@fluentui/tokens）、コンポーネントのスタイルの規則（@fluentui/react-components、@fluentui/web-components）、
+         グラフのカテゴリ色 2 色（@fluentui/react-charts の DataVizPalette）、
          scripts/brand_ramp.py と scripts/_hue_map.py（テーマデザイナー packages/react-components/theme-designer の色の計算を写したもの。
          テーマデザイナーの色の変換は CSSWG の CSS Color 4 のサンプルコード、曲線は three.js に由来すると、元のコードに記されている）
    https://github.com/microsoft/fluentui
