@@ -1,6 +1,6 @@
 ---
 name: fluent2-html-replica
-description: Microsoft の Fluent 2 の Web 版のデザイン言語を、React を使わない HTML と CSS で忠実に再現する非公式のスキル（公式の Fluent UI のライブラリではない）。トークン（色、書体、間隔、角丸、影、動き）の CSS 変数、FluentProvider に当たる土台、47 種類のコンポーネントの CSS と小さな JS、グラフの作例、日本語の設計書を同梱する。「Fluent 2 の見た目にして」「Microsoft / Office / Teams 風のデザインで HTML を作って」「既存の HTML ページを Fluent 2 にして」「Fluent 2 のデザインシステムを作って」「Fluent のトークンで CSS を書いて」のような依頼で使う。React の @fluentui/react-components で実装するときは、このスキルではなく React 向けのスキルか公式の文書を使う。
+description: Microsoft の Fluent 2 の Web 版のデザイン言語を、React を使わない HTML と CSS で忠実に再現する非公式のスキル（公式の Fluent UI のライブラリではない）。トークン（色、書体、間隔、角丸、影、動き）の CSS 変数、FluentProvider に当たる土台、47 種類のコンポーネントの CSS と小さな JS、グラフと LP モーションの作例、日本語の設計書を同梱する。「Fluent 2 の見た目にして」「Microsoft / Office / Teams 風のデザインで HTML を作って」「既存の HTML ページを Fluent 2 にして」「Fluent 2 のデザインシステムを作って」「Fluent のトークンで CSS を書いて」のような依頼で使う。React の @fluentui/react-components で実装するときは、このスキルではなく React 向けのスキルか公式の文書を使う。
 metadata:
   version: "0.2.0"
 ---
@@ -16,6 +16,7 @@ Fluent 2 の Web 版（基準: `@fluentui/react-components` 9.75.2、microsoft/f
 | `assets/fluent2.css` | すべての CSS を 1 つにまとめたもの。使う側のプロジェクトに写して読み込む |
 | `assets/fluent2.js` | CSS だけで表せない振る舞い（トグル、矢印キー、TabList の下線、Toast など）。`data-fui-enhance` を付けた要素だけを扱う |
 | `assets/chart-patterns.html` | グラフと KPI の16例。単体で開ける。配色、SVG、操作と再生のコードを参照する |
+| `assets/lp-motion.html` | LP モーションの16例。単体で開け、個別の再生と操作を試せる |
 | `references/*.md` | 設計の原稿。エージェントはここを読む |
 | `references/tokens.md` | トークンの全値の表（Grep で引く） |
 | `scripts/brand_ramp.py` | 1 つのキーの色から、ブランドの 16 段（`--fui-brand-*`）の CSS を作る（テーマデザイナーと同じ計算。依存なし） |
@@ -65,6 +66,8 @@ Fluent 2 の Web 版（基準: `@fluentui/react-components` 9.75.2、microsoft/f
 
 グラフや KPI を作る場合は [グラフと KPI の実行できる16例](references/16-chart-patterns.md) を参照する。データの比較や変化を読み取る助けになる動きだけを選び、Fluent 2 のモーションと配色を優先する。
 
+資料や LP にフェードアップ、読了バーなどの名前で指定された動きを入れる場合は [LP モーションの実行できる16例](references/17-lp-motion.md) を参照する。使う場面と動かす要素を確かめ、対応する作例のマークアップと再生処理を取り入れる。
+
 ### アクセントカラー（ブランドの色）を変える
 
 1 つのキーの色から、`scripts/brand_ramp.py` で 16 段の CSS を作り、`fluent2.css` の後に読む CSS に貼る。16 段を推定で作らない。
@@ -98,6 +101,7 @@ python scripts/brand_ramp.py "#5b5fc7"
 | TabList、Nav、Breadcrumb、Accordion、Tree、Carousel、Table | `references/14-components-navigation.md` |
 | Dialog、Drawer、Popover、Menu、Tooltip、Toast、MessageBar | `references/15-components-overlays.md` |
 | グラフと KPI の配色と動き、実行できる16例 | `references/16-chart-patterns.md` |
+| 名前から探せる LP モーションの16例、再生・停止とモーション低減 | `references/17-lp-motion.md` |
 | トークンの値 | `references/tokens.md`（Grep で引く） |
 
 章は大きいので、全体を読まずに、`## <Component>` の見出しを Grep で探してその節だけを読む。
