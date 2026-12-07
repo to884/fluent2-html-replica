@@ -6,6 +6,12 @@
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-07
+
+### Fixed
+
+- MessageBar の本文が折り返すと下の余白がなくなる問題を修正した。本文が1行でも複数行でも四辺の内側余白を 12px にそろえ、自動折り返しは余白を含めて収まる幅で1行に戻す。
+
 ## [0.2.0] - 2026-12-04
 
 ### Added
@@ -75,7 +81,8 @@
 
 - 最初の版。トークンの CSS 変数、FluentProvider に当たる土台、47 種類のコンポーネントの CSS と小さな JS、日本語の設計書、ブランドの 16 段の生成器。
 
-[Unreleased]: https://github.com/to884/fluent2-html-replica/compare/v0.1.3...HEAD
+[Unreleased]: https://github.com/to884/fluent2-html-replica/compare/v0.2.1...HEAD
+[0.2.1]: https://github.com/to884/fluent2-html-replica/releases/tag/v0.2.1
 [0.1.3]: https://github.com/to884/fluent2-html-replica/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/to884/fluent2-html-replica/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/to884/fluent2-html-replica/compare/v0.1.0...v0.1.1

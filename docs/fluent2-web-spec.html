@@ -13710,7 +13710,8 @@ summary.fui-AccordionHeader__button:where([aria-disabled="true"]) {
   grid-template-columns: auto 1fr auto auto;
   grid-template-rows: 1fr;
   grid-template-areas: "icon body secondaryActions actions";
-  padding-inline-start: var(--spacingHorizontalM);
+  padding-block: var(--spacingVerticalM);
+  padding-inline: var(--spacingHorizontalM);
   border: var(--strokeWidthThin) solid var(--colorNeutralStroke1);
   border-radius: var(--borderRadiusMedium);
   align-items: center;
@@ -13722,7 +13723,6 @@ summary.fui-AccordionHeader__button:where([aria-disabled="true"]) {
 .fui-MessageBar:where([data-layout="multiline"], [data-computed-layout="multiline"]) {
   white-space: normal;
   align-items: start;
-  padding-top: var(--spacingVerticalMNudge);
   grid-template-columns: auto 1fr auto;
   grid-template-areas:
     "icon body actions"
@@ -13763,10 +13763,9 @@ summary.fui-AccordionHeader__button:where([aria-disabled="true"]) {
 .fui-MessageBar:where([data-intent="success"]) .fui-MessageBar__icon {
   color: var(--colorStatusSuccessForeground1);
 }
-/* 複数行のときの下の余白（:38-41） */
+/* 既存のマークアップにあるスペーサーは、本体の下余白と重ならないように隠す */
 .fui-MessageBar__bottomReflowSpacer {
-  margin-bottom: var(--spacingVerticalS);
-  grid-area: secondaryActions;
+  display: none;
 }
 
 /* MessageBarTitle（MessageBarTitle/useMessageBarTitleStyles.styles.ts:15-20） */
@@ -13787,7 +13786,6 @@ summary.fui-AccordionHeader__button:where([aria-disabled="true"]) {
   font-weight: var(--fontWeightRegular);
   line-height: var(--lineHeightBase300);
   grid-area: body;
-  padding-inline-end: var(--spacingHorizontalM);
 }
 
 /* MessageBarActions（MessageBarActions/useMessageBarActionsStyles.styles.ts:16-40） */
@@ -13795,14 +13793,12 @@ summary.fui-AccordionHeader__button:where([aria-disabled="true"]) {
   grid-area: secondaryActions;
   display: flex;
   column-gap: var(--spacingHorizontalM);
-  padding-inline-end: var(--spacingHorizontalM);
+  margin-inline-start: var(--spacingHorizontalM);
 }
 .fui-MessageBar:where([data-layout="multiline"], [data-computed-layout="multiline"]) .fui-MessageBarActions {
   justify-content: end;
   margin-top: var(--spacingVerticalMNudge);
-  margin-bottom: var(--spacingVerticalS);
-  margin-inline-end: 0px;
-  padding-inline-end: var(--spacingVerticalM);
+  margin-inline-start: 0;
 }
 /* 操作がないとき（noActions）。v9 は children の有無で判定する */
 .fui-MessageBarActions:where(:empty) {
@@ -13810,7 +13806,7 @@ summary.fui-AccordionHeader__button:where([aria-disabled="true"]) {
 }
 .fui-MessageBarActions__containerAction {
   grid-area: actions;
-  padding-inline-end: var(--spacingHorizontalM);
+  margin-inline-start: var(--spacingHorizontalM);
 }
 
 /* 動き（MessageBarGroup/MessageBarGroup.motions.tsx:11-26）。MessageBarGroup の中だけ。
@@ -33759,12 +33755,6 @@ div.fui-Listbox.fui-TagPickerList           role=&quot;listbox&quot;、popover
 <td>同 <code>:59-62</code></td>
 </tr>
 <tr>
-<td>下の余白</td>
-<td><code>fui-MessageBar__bottomReflowSpacer</code></td>
-<td>複数行のとき末尾に置く</td>
-<td>同 <code>:63-66</code></td>
-</tr>
-<tr>
 <td>MessageBarBody</td>
 <td><code>fui-MessageBarBody</code></td>
 <td><code>div</code></td>
@@ -33840,6 +33830,7 @@ div.fui-Listbox.fui-TagPickerList           role=&quot;listbox&quot;、popover
 </tbody>
 </table>
 <h3 id="overlays--寸法size-ごとの表_6">寸法（size ごとの表）</h3>
+<p>このスキルの MessageBar は、本文の行数にかかわらず四辺に 12px の内側余白を取る。表は React v9 の寸法を示す。</p>
 <table>
 <thead>
 <tr>
@@ -34003,17 +33994,16 @@ div.fui-Listbox.fui-TagPickerList           role=&quot;listbox&quot;、popover
   <div class="fui-MessageBarBody"><span class="fui-MessageBarTitle" id="ov-mb-5">ストレージの残りが少なくなっています</span>残りは 5% である。古いファイルを削除するか、容量を追加する。</div>
   <div class="fui-MessageBarActions__containerAction"><button type="button" class="fui-Button" data-appearance="transparent" data-size="small" data-icon-only aria-label="閉じる"><span class="fui-Button__icon"><svg class="fui-Icon" width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="m4.09 4.22.06-.07a.5.5 0 0 1 .63-.06l.07.06L10 9.29l5.15-5.14a.5.5 0 0 1 .63-.06l.07.06c.18.17.2.44.06.63l-.06.07L10.71 10l5.14 5.15c.18.17.2.44.06.63l-.06.07a.5.5 0 0 1-.63.06l-.07-.06L10 10.71l-5.15 5.14a.5.5 0 0 1-.63.06l-.07-.06a.5.5 0 0 1-.06-.63l.06-.07L9.29 10 4.15 4.85a.5.5 0 0 1-.06-.63l.06-.07z"/></svg></span></button></div>
   <div class="fui-MessageBarActions"><button type="button" class="fui-Button" data-size="small">容量を追加</button><button type="button" class="fui-Button" data-size="small">ファイルを整理</button></div>
-  <div class="fui-MessageBar__bottomReflowSpacer"></div>
 </div></div><pre class="spec-code"><code class="language-html">&lt;div class=&quot;fui-MessageBar&quot; role=&quot;group&quot; aria-labelledby=&quot;ov-mb-5&quot; data-intent=&quot;warning&quot; data-layout=&quot;multiline&quot; data-shape=&quot;square&quot; style=&quot;max-width:420px&quot;&gt;
   &lt;div class=&quot;fui-MessageBar__icon&quot; aria-hidden=&quot;true&quot;&gt;&lt;svg class=&quot;fui-Icon&quot; width=&quot;20&quot; height=&quot;20&quot; viewBox=&quot;0 0 20 20&quot; fill=&quot;currentColor&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M7.37 3.56a3 3 0 0 1 5.26 0l5.5 10A3 3 0 0 1 15.5 18h-11a3 3 0 0 1-2.63-4.44zM10 12.75a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5m0-6.25a.5.5 0 0 0-.5.5v4a.5.5 0 0 0 1 0V7a.5.5 0 0 0-.5-.5&quot;/&gt;&lt;/svg&gt;&lt;/div&gt;
   &lt;div class=&quot;fui-MessageBarBody&quot;&gt;&lt;span class=&quot;fui-MessageBarTitle&quot; id=&quot;ov-mb-5&quot;&gt;ストレージの残りが少なくなっています&lt;/span&gt;残りは 5% である。古いファイルを削除するか、容量を追加する。&lt;/div&gt;
   &lt;div class=&quot;fui-MessageBarActions__containerAction&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;fui-Button&quot; data-appearance=&quot;transparent&quot; data-size=&quot;small&quot; data-icon-only aria-label=&quot;閉じる&quot;&gt;&lt;span class=&quot;fui-Button__icon&quot;&gt;&lt;svg class=&quot;fui-Icon&quot; width=&quot;20&quot; height=&quot;20&quot; viewBox=&quot;0 0 20 20&quot; fill=&quot;currentColor&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m4.09 4.22.06-.07a.5.5 0 0 1 .63-.06l.07.06L10 9.29l5.15-5.14a.5.5 0 0 1 .63-.06l.07.06c.18.17.2.44.06.63l-.06.07L10.71 10l5.14 5.15c.18.17.2.44.06.63l-.06.07a.5.5 0 0 1-.63.06l-.07-.06L10 10.71l-5.15 5.14a.5.5 0 0 1-.63.06l-.07-.06a.5.5 0 0 1-.06-.63l.06-.07L9.29 10 4.15 4.85a.5.5 0 0 1-.06-.63l.06-.07z&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;&lt;/button&gt;&lt;/div&gt;
   &lt;div class=&quot;fui-MessageBarActions&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;fui-Button&quot; data-size=&quot;small&quot;&gt;容量を追加&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;fui-Button&quot; data-size=&quot;small&quot;&gt;ファイルを整理&lt;/button&gt;&lt;/div&gt;
-  &lt;div class=&quot;fui-MessageBar__bottomReflowSpacer&quot;&gt;&lt;/div&gt;
 &lt;/div&gt;</code></pre></figure>
 <h3 id="overlays--v9-との差と未確認の点_6">v9 との差と未確認の点</h3>
 <ul>
-<li><code>layout="auto"</code> の折り返しは、<code>data-fui-enhance</code> で <code>overlays.js</code> の ResizeObserver が判定する。JS がないと、属性なしの MessageBar は単一行のままである。</li>
+<li>内側余白は MessageBar 本体で取る。旧版のマークアップにある <code>fui-MessageBar__bottomReflowSpacer</code> は CSS で非表示になる。</li>
+<li><code>layout="auto"</code> の折り返しは、<code>data-fui-enhance</code> で <code>overlays.js</code> の ResizeObserver が判定する。余白と枠線を含む幅に収まると単一行に戻る。JS がないと、属性なしの MessageBar は単一行のままである。</li>
 <li>操作がないときの <code>display: none</code> は、v9 では children の有無で決める。ここでは <code>:empty</code> で判定する。空白の文字だけがあると <code>:empty</code> に当たらないので、空の Actions は <code>&lt;div class="fui-MessageBarActions"&gt;&lt;/div&gt;</code> と書く。</li>
 <li>読み上げは v9 の共有の announce を使う。React を使わない HTML の例では <code>aria-live</code> の領域を置いていない。</li>
 <li>MessageBarGroup の入場の動きは、JS で足した MessageBar に <code>data-state="entering"</code> を付けたときだけ動く。<code>overlays.js</code> は入場の属性を自動では付けない。</li>
@@ -37307,8 +37297,7 @@ The name and trademarks of copyright holders may NOT be used in advertising or p
   });
 
   /* ---------- MessageBar ---------- */
-  // layout="auto" の折り返し（MessageBar/useMessageBarReflow.ts:19-63）: 幅が scrollWidth より狭くなったら複数行にし、
-  // 単一行の幅まで広がったら戻す
+  // layout="auto" の折り返し: 1 行の内容と両端の余白が収まる幅で切り替える
   function setupMessageBar(bar) {
     // 閉じるボタン（data-fui-dismiss）。MessageBarGroup の中では退場の動きのあとで外す
     bar.addEventListener('click', (ev) => {
@@ -37326,33 +37315,28 @@ The name and trademarks of copyright holders may NOT be used in advertising or p
     if (!('ResizeObserver' in window)) return;
     let reflowing = false;
     let singleLineWidth = 0;
-    const apply = () => {
-      if (reflowing) {
-        bar.setAttribute('data-computed-layout', 'multiline');
-        if (!bar.querySelector(':scope > .fui-MessageBar__bottomReflowSpacer')) {
-          const spacer = document.createElement('div');
-          spacer.className = 'fui-MessageBar__bottomReflowSpacer';
-          bar.append(spacer);
-        }
-      } else {
-        bar.removeAttribute('data-computed-layout');
-        const spacer = bar.querySelector(':scope > .fui-MessageBar__bottomReflowSpacer');
-        if (spacer) spacer.remove();
-      }
-    };
     new ResizeObserver((entries) => {
       const entry = entries[0];
-      const inlineSize = entry.borderBoxSize && entry.borderBoxSize[0] ? entry.borderBoxSize[0].inlineSize : bar.getBoundingClientRect().width;
-      let next = reflowing;
-      if (reflowing) {
-        if (inlineSize >= singleLineWidth) next = false;
-      } else if (inlineSize < bar.scrollWidth) {
-        next = true;
-        singleLineWidth = bar.scrollWidth;
+      const barBox = bar.getBoundingClientRect();
+      const inlineSize = entry.borderBoxSize && entry.borderBoxSize[0] ? entry.borderBoxSize[0].inlineSize : barBox.width;
+      if (!reflowing) {
+        // scrollWidth には、内容が入り込んだ分の末尾のパディングが入らない。
+        const style = getComputedStyle(bar);
+        const rtl = style.direction === 'rtl';
+        let contentEnd = 0;
+        for (const slot of bar.children) {
+          if (!slot.getClientRects().length) continue;
+          const slotBox = slot.getBoundingClientRect();
+          const end = rtl ? barBox.right - slotBox.left : slotBox.right - barBox.left;
+          contentEnd = Math.max(contentEnd, end);
+        }
+        singleLineWidth = contentEnd + parseFloat(style.paddingInlineEnd) + parseFloat(style.borderInlineEndWidth);
       }
+      const next = inlineSize < singleLineWidth;
       if (next !== reflowing) {
         reflowing = next;
-        apply();
+        if (reflowing) bar.setAttribute('data-computed-layout', 'multiline');
+        else bar.removeAttribute('data-computed-layout');
       }
     }).observe(bar);
   }

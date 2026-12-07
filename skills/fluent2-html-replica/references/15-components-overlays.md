@@ -828,7 +828,6 @@ MessageBar は、製品全体か、それが置かれた面（ページ、Drawer
 |---|---|---|---|
 | MessageBar | `fui-MessageBar` | `div`、`role="group"`、`aria-labelledby` はタイトルの id | `packages/react-components/react-message-bar/library/src/components/MessageBar/useMessageBar.ts:50-58` |
 | icon | `fui-MessageBar__icon` | `div`（既定で描く） | 同 `:59-62` |
-| 下の余白 | `fui-MessageBar__bottomReflowSpacer` | 複数行のとき末尾に置く | 同 `:63-66` |
 | MessageBarBody | `fui-MessageBarBody` | `div` | `packages/react-components/react-message-bar/library/src/components/MessageBarBody/useMessageBarBodyStyles.styles.ts:12-16` |
 | MessageBarTitle | `fui-MessageBarTitle` | 本文の中の `span`（id を持つ） | `packages/react-components/react-message-bar/library/src/components/MessageBarTitle/useMessageBarTitleStyles.styles.ts:15-20` |
 | MessageBarActions | `fui-MessageBarActions` | ボタンの群れ。ボタンは small | `packages/react-components/react-message-bar/library/src/components/MessageBarActions/useMessageBarActionsContextValues.ts:9` |
@@ -850,6 +849,8 @@ MessageBar は、製品全体か、それが置かれた面（ページ、Drawer
 | `data-animate`（MessageBarGroup） | `exit-only` / `both` | `exit-only` | `animate`（`packages/react-components/react-message-bar/library/src/components/MessageBarGroup/useMessageBarGroup.ts:45`） |
 
 ### 寸法（size ごとの表）
+
+このスキルの MessageBar は、本文の行数にかかわらず四辺に 12px の内側余白を取る。表は React v9 の寸法を示す。
 
 | 部品 | 値 | 出典 |
 |---|---|---|
@@ -919,13 +920,13 @@ MessageBar は、製品全体か、それが置かれた面（ページ、Drawer
   <div class="fui-MessageBarBody"><span class="fui-MessageBarTitle" id="ov-mb-5">ストレージの残りが少なくなっています</span>残りは 5% である。古いファイルを削除するか、容量を追加する。</div>
   <div class="fui-MessageBarActions__containerAction"><button type="button" class="fui-Button" data-appearance="transparent" data-size="small" data-icon-only aria-label="閉じる"><span class="fui-Button__icon"><svg class="fui-Icon" width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="m4.09 4.22.06-.07a.5.5 0 0 1 .63-.06l.07.06L10 9.29l5.15-5.14a.5.5 0 0 1 .63-.06l.07.06c.18.17.2.44.06.63l-.06.07L10.71 10l5.14 5.15c.18.17.2.44.06.63l-.06.07a.5.5 0 0 1-.63.06l-.07-.06L10 10.71l-5.15 5.14a.5.5 0 0 1-.63.06l-.07-.06a.5.5 0 0 1-.06-.63l.06-.07L9.29 10 4.15 4.85a.5.5 0 0 1-.06-.63l.06-.07z"/></svg></span></button></div>
   <div class="fui-MessageBarActions"><button type="button" class="fui-Button" data-size="small">容量を追加</button><button type="button" class="fui-Button" data-size="small">ファイルを整理</button></div>
-  <div class="fui-MessageBar__bottomReflowSpacer"></div>
 </div>
 ```
 
 ### v9 との差と未確認の点
 
-- `layout="auto"` の折り返しは、`data-fui-enhance` で `overlays.js` の ResizeObserver が判定する。JS がないと、属性なしの MessageBar は単一行のままである。
+- 内側余白は MessageBar 本体で取る。旧版のマークアップにある `fui-MessageBar__bottomReflowSpacer` は CSS で非表示になる。
+- `layout="auto"` の折り返しは、`data-fui-enhance` で `overlays.js` の ResizeObserver が判定する。余白と枠線を含む幅に収まると単一行に戻る。JS がないと、属性なしの MessageBar は単一行のままである。
 - 操作がないときの `display: none` は、v9 では children の有無で決める。ここでは `:empty` で判定する。空白の文字だけがあると `:empty` に当たらないので、空の Actions は `<div class="fui-MessageBarActions"></div>` と書く。
 - 読み上げは v9 の共有の announce を使う。React を使わない HTML の例では `aria-live` の領域を置いていない。
 - MessageBarGroup の入場の動きは、JS で足した MessageBar に `data-state="entering"` を付けたときだけ動く。`overlays.js` は入場の属性を自動では付けない。

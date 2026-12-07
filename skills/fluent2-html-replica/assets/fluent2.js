@@ -2059,8 +2059,7 @@ The name and trademarks of copyright holders may NOT be used in advertising or p
   });
 
   /* ---------- MessageBar ---------- */
-  // layout="auto" の折り返し（MessageBar/useMessageBarReflow.ts:19-63）: 幅が scrollWidth より狭くなったら複数行にし、
-  // 単一行の幅まで広がったら戻す
+  // layout="auto" の折り返し: 1 行の内容と両端の余白が収まる幅で切り替える
   function setupMessageBar(bar) {
     // 閉じるボタン（data-fui-dismiss）。MessageBarGroup の中では退場の動きのあとで外す
     bar.addEventListener('click', (ev) => {
@@ -2078,33 +2077,28 @@ The name and trademarks of copyright holders may NOT be used in advertising or p
     if (!('ResizeObserver' in window)) return;
     let reflowing = false;
     let singleLineWidth = 0;
-    const apply = () => {
-      if (reflowing) {
-        bar.setAttribute('data-computed-layout', 'multiline');
-        if (!bar.querySelector(':scope > .fui-MessageBar__bottomReflowSpacer')) {
-          const spacer = document.createElement('div');
-          spacer.className = 'fui-MessageBar__bottomReflowSpacer';
-          bar.append(spacer);
-        }
-      } else {
-        bar.removeAttribute('data-computed-layout');
-        const spacer = bar.querySelector(':scope > .fui-MessageBar__bottomReflowSpacer');
-        if (spacer) spacer.remove();
-      }
-    };
     new ResizeObserver((entries) => {
       const entry = entries[0];
-      const inlineSize = entry.borderBoxSize && entry.borderBoxSize[0] ? entry.borderBoxSize[0].inlineSize : bar.getBoundingClientRect().width;
-      let next = reflowing;
-      if (reflowing) {
-        if (inlineSize >= singleLineWidth) next = false;
-      } else if (inlineSize < bar.scrollWidth) {
-        next = true;
-        singleLineWidth = bar.scrollWidth;
+      const barBox = bar.getBoundingClientRect();
+      const inlineSize = entry.borderBoxSize && entry.borderBoxSize[0] ? entry.borderBoxSize[0].inlineSize : barBox.width;
+      if (!reflowing) {
+        // scrollWidth には、内容が入り込んだ分の末尾のパディングが入らない。
+        const style = getComputedStyle(bar);
+        const rtl = style.direction === 'rtl';
+        let contentEnd = 0;
+        for (const slot of bar.children) {
+          if (!slot.getClientRects().length) continue;
+          const slotBox = slot.getBoundingClientRect();
+          const end = rtl ? barBox.right - slotBox.left : slotBox.right - barBox.left;
+          contentEnd = Math.max(contentEnd, end);
+        }
+        singleLineWidth = contentEnd + parseFloat(style.paddingInlineEnd) + parseFloat(style.borderInlineEndWidth);
       }
+      const next = inlineSize < singleLineWidth;
       if (next !== reflowing) {
         reflowing = next;
-        apply();
+        if (reflowing) bar.setAttribute('data-computed-layout', 'multiline');
+        else bar.removeAttribute('data-computed-layout');
       }
     }).observe(bar);
   }

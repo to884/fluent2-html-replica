@@ -13702,7 +13702,8 @@ summary.fui-AccordionHeader__button:where([aria-disabled="true"]) {
   grid-template-columns: auto 1fr auto auto;
   grid-template-rows: 1fr;
   grid-template-areas: "icon body secondaryActions actions";
-  padding-inline-start: var(--spacingHorizontalM);
+  padding-block: var(--spacingVerticalM);
+  padding-inline: var(--spacingHorizontalM);
   border: var(--strokeWidthThin) solid var(--colorNeutralStroke1);
   border-radius: var(--borderRadiusMedium);
   align-items: center;
@@ -13714,7 +13715,6 @@ summary.fui-AccordionHeader__button:where([aria-disabled="true"]) {
 .fui-MessageBar:where([data-layout="multiline"], [data-computed-layout="multiline"]) {
   white-space: normal;
   align-items: start;
-  padding-top: var(--spacingVerticalMNudge);
   grid-template-columns: auto 1fr auto;
   grid-template-areas:
     "icon body actions"
@@ -13755,10 +13755,9 @@ summary.fui-AccordionHeader__button:where([aria-disabled="true"]) {
 .fui-MessageBar:where([data-intent="success"]) .fui-MessageBar__icon {
   color: var(--colorStatusSuccessForeground1);
 }
-/* 複数行のときの下の余白（:38-41） */
+/* 既存のマークアップにあるスペーサーは、本体の下余白と重ならないように隠す */
 .fui-MessageBar__bottomReflowSpacer {
-  margin-bottom: var(--spacingVerticalS);
-  grid-area: secondaryActions;
+  display: none;
 }
 
 /* MessageBarTitle（MessageBarTitle/useMessageBarTitleStyles.styles.ts:15-20） */
@@ -13779,7 +13778,6 @@ summary.fui-AccordionHeader__button:where([aria-disabled="true"]) {
   font-weight: var(--fontWeightRegular);
   line-height: var(--lineHeightBase300);
   grid-area: body;
-  padding-inline-end: var(--spacingHorizontalM);
 }
 
 /* MessageBarActions（MessageBarActions/useMessageBarActionsStyles.styles.ts:16-40） */
@@ -13787,14 +13785,12 @@ summary.fui-AccordionHeader__button:where([aria-disabled="true"]) {
   grid-area: secondaryActions;
   display: flex;
   column-gap: var(--spacingHorizontalM);
-  padding-inline-end: var(--spacingHorizontalM);
+  margin-inline-start: var(--spacingHorizontalM);
 }
 .fui-MessageBar:where([data-layout="multiline"], [data-computed-layout="multiline"]) .fui-MessageBarActions {
   justify-content: end;
   margin-top: var(--spacingVerticalMNudge);
-  margin-bottom: var(--spacingVerticalS);
-  margin-inline-end: 0px;
-  padding-inline-end: var(--spacingVerticalM);
+  margin-inline-start: 0;
 }
 /* 操作がないとき（noActions）。v9 は children の有無で判定する */
 .fui-MessageBarActions:where(:empty) {
@@ -13802,7 +13798,7 @@ summary.fui-AccordionHeader__button:where([aria-disabled="true"]) {
 }
 .fui-MessageBarActions__containerAction {
   grid-area: actions;
-  padding-inline-end: var(--spacingHorizontalM);
+  margin-inline-start: var(--spacingHorizontalM);
 }
 
 /* 動き（MessageBarGroup/MessageBarGroup.motions.tsx:11-26）。MessageBarGroup の中だけ。

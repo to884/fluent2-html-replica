@@ -2,7 +2,7 @@
 name: fluent2-html-replica
 description: Microsoft の Fluent 2 の Web 版のデザイン言語を、React を使わない HTML と CSS で忠実に再現する非公式のスキル（公式の Fluent UI のライブラリではない）。トークン（色、書体、間隔、角丸、影、動き）の CSS 変数、FluentProvider に当たる土台、47 種類のコンポーネントの CSS と小さな JS、グラフ、LP モーション、ドラッグ操作の作例、日本語の設計書を同梱する。「Fluent 2 の見た目にして」「Microsoft / Office / Teams 風のデザインで HTML を作って」「既存の HTML ページを Fluent 2 にして」「Fluent 2 のデザインシステムを作って」「Fluent のトークンで CSS を書いて」のような依頼で使う。React の @fluentui/react-components で実装するときは、このスキルではなく React 向けのスキルか公式の文書を使う。
 metadata:
-  version: "0.2.0"
+  version: "0.2.1"
 ---
 
 # Fluent 2 Web（React を使わない HTML と CSS 版）
@@ -126,7 +126,7 @@ python scripts/brand_ramp.py "#5b5fc7"
 
 - **トークン**: 本物の `@fluentui/tokens` 1.0.0-alpha.24 を読み、生成した CSS が出す CSS 変数の計算値を、light、dark、high-contrast、auto（OS が light と dark の両方）、dark の中の `.fui-FluentProvider`、独自のブランドを当てた light と dark の 7 通りで、459 個すべて比べて一致した。日本語のページ（`lang="ja"`）では、意図した拡張として `fontFamilyBase` と `fontFamilyNumeric` だけが違う。
 - **ブランドの 16 段**: `scripts/brand_ramp.py` の出力を、本物のテーマデザイナーの `getBrandTokensFromPalette` と 4,850 通りの入力（485 色 × 10 組の目盛り。全 360 の色相を含む）で比べ、全段が一致した。生成した CSS を読んだときのトークンの値（ライト、ダーク、`auto`、入れ子の区画、内側で 16 段だけを差し替えた区画、カンマ区切りのセレクター、`html` のセレクター、ハイコントラスト）も、本物のテーマの値とブラウザーで照らした。
-- **部品**: 本物の React v9 を並べて描き、`getComputedStyle` で比べた。前半の群（Text、Button 系、Link、Label、Field、Input、Textarea、Select、Dropdown、SearchBox、SpinButton、Checkbox、Radio、Switch、Slider、Badge、Tag）は、light、dark、RTL の静的な状態と hover、押下、フォーカスで一致した。後半の群（Avatar〜MessageBar、Toolbar）は、light と dark の静的な状態で、既知の構造の差を除いて一致した。
+- **部品**: 本物の React v9 を並べて描き、`getComputedStyle` で比べた。前半の群（Text、Button 系、Link、Label、Field、Input、Textarea、Select、Dropdown、SearchBox、SpinButton、Checkbox、Radio、Switch、Slider、Badge、Tag）は、light、dark、RTL の静的な状態と hover、押下、フォーカスで一致した。後半の群（Avatar〜MessageBar、Toolbar）は、light と dark の静的な状態で、既知の差を除いて一致した。MessageBar の四辺 12px の内側余白は、このスキルで採用した寸法である。
 
 確かめていないこと: 強制カラー（forced-colors）、縮小モーション、動きの途中の値、浮く面の画面上の位置、実際の Tab キーでのフォーカスの判定（v9 は tabster、ここでは `:focus-visible`）、Chromium 以外のブラウザー。比較に含めていない部品（InfoLabel、Combobox、TagPicker、Rating の操作）は、個別に確かめた点だけを章に書いてある。これらの範囲では、v9 と細部が違うことがありうる。
 
